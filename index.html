@@ -1,62 +1,78 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Essay Tools</title>
-    <style>
-      body {
-        background-color: #000;
-        margin: 0;
-        overflow-x: hidden;
-        padding: 0;
-        width: 100vw;
-      }
 
+    <style>
+      :root {
+        --bg: #11100f;
+        --panel: #1a1715;
+        --panel-2: #151311;
+        --line: #3b312b;
+        --line-soft: #6a5a50;
+        --text: #f4ede5;
+        --paper: #ffffff;
+        --ink: #111111;
+        --radius: 16px;
+        --radius-sm: 10px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          Arial,
+          sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+        margin: 0;
+        min-height: 100vh;
+      }
       section#navigation {
         align-items: center;
         border-bottom: 1px solid #ffffff27;
         display: flex;
-        flex-direction: row;
         gap: 12px;
         height: 54px;
         transition: height 0.25s ease-in-out;
-        width: 100vw;
-        z-index: 9;
+        width: 100%;
       }
       section#navigation:hover {
         height: 72px;
-        opacity: 1;
       }
       button#nav-control {
-        background-color: transparent;
+        background: transparent;
         border: 1px solid #ffffff27;
         border-radius: 15px;
         color: #fff;
         height: 36px;
         margin-left: 12px;
-        width: 54px;
-        text-align: center;
         transition:
           background 0.25s ease-in,
           color 0.25s ease-in;
-        z-index: 2;
+        width: 54px;
       }
       button#nav-control:hover {
-        background-color: #fff;
+        background: #fff;
         color: #000;
         cursor: pointer;
       }
-
       nav {
         opacity: 0;
         transform: translateX(-200%);
         transition:
-          transform 0.5s ease,
-          opacity 0.5s ease;
-        z-index: 10;
+          opacity 0.5s ease,
+          transform 0.5s ease;
       }
       nav.open {
         opacity: 1;
@@ -65,9 +81,9 @@
       nav > ul {
         align-items: center;
         display: flex;
-        flex-direction: row;
-        list-style-type: none;
         gap: 12px;
+        list-style: none;
+        padding: 0;
         width: 90%;
       }
       ul#navigation-ul > li {
@@ -75,615 +91,1003 @@
         border-radius: 15px;
         color: #fff;
         cursor: pointer;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 11px;
+        font:
+          11px Arial,
+          Helvetica,
+          sans-serif;
         padding: 12px;
         text-align: center;
         transition:
           background 0.25s ease-in,
           color 0.25s ease-in;
-        width: 54px;
-        z-index: 11;
+        width: 70px;
       }
       ul#navigation-ul > li:hover {
-        background-color: #fff;
+        background: #fff;
         color: #000;
       }
-      div.vertical-separator {
-        background-color: #ffffff27;
-        height: 75%;
-        width: 1px;
-      }
-
-      section#main {
-        color: #fff;
-      }
-    </style>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        // populate navigation
-        const nav = document.querySelector("ul");
-
-        const links = [
-          {
-            text: "Home",
-            link: "/",
-          },
-          {
-            text: "Prom 2026",
-            link: "/prom.html",
-          },
-          {
-            text: "Essay Tools",
-            link: "/essay-tools.html",
-          },
-        ];
-
-        for (const link of links) {
-          const li = document.createElement("li");
-          li.textContent = link.text;
-
-          li.onclick = () => (window.location.href = link.link);
-          nav.appendChild(li);
-        }
-        // bind the dang button
-        const navButton = document.querySelector("button");
-        const navigation = document.querySelector("nav");
-
-        navButton.addEventListener("click", () => {
-          if (navigation.getAttribute("opened") === "false") {
-            navigation.setAttribute("opened", "true");
-            if (!navigation.classList.contains("open"))
-              navigation.classList.add("open");
-            navButton.textContent = "Close";
-          } else if (navigation.getAttribute("opened") === "true") {
-            navigation.setAttribute("opened", "false");
-            if (navigation.classList.contains("open"))
-              navigation.classList.remove("open");
-            navButton.textContent = "Open";
-          }
-        });
-      });
-    </script>
-
-    <style>
-      section#main {
-        align-items: flex-start;
-        color: #fff;
-        display: flex;
-        flex-direction: column;
+      main {
+        display: grid;
         gap: 18px;
-        margin: 0 auto;
-        max-width: 960px;
-        padding: 24px 18px;
-        width: calc(100% - 36px);
+        grid-template-columns: minmax(0, 1fr) 360px;
+        margin: 22px auto;
+        max-width: 1400px;
+        padding: 0 16px 28px;
       }
-
-      section#main > form {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        width: 100%;
+      .editor,
+      .metrics {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+        padding: 18px;
       }
-
-      textarea#essay {
-        background-color: #000;
-        border: 1px solid #ffffff27;
-        border-radius: 15px;
-        box-sizing: border-box;
-        color: #fff;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 14px;
-        height: 220px;
-        line-height: 1.4;
-        outline: none;
-        padding: 14px;
+      .editor h1 {
+        font-weight: 650;
+        letter-spacing: 0.01em;
+        margin: 0 0 6px;
+      }
+      .editor p.tagline {
+        margin: 0 0 12px;
+        opacity: 0.8;
+      }
+      textarea {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font: inherit;
+        line-height: 1.5;
+        min-height: 230px;
+        padding: 12px;
         resize: vertical;
-        transition:
-          border 0.25s ease-in,
-          box-shadow 0.25s ease-in;
         width: 100%;
       }
-      textarea#essay:focus {
-        border: 1px solid #ffffff66;
-        box-shadow: 0 0 0 3px #ffffff12;
+      textarea:focus {
+        border-color: var(--line-soft);
+        outline: none;
       }
-
-      section#main > form > br {
-        display: none;
+      .editor-controls {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
       }
-
-      section#main > form > input[type="submit"] {
-        background-color: transparent;
-        border: 1px solid #ffffff27;
-        border-radius: 15px;
-        color: #fff;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 12px;
-        height: 36px;
-        margin: 0;
-        padding: 0 14px;
-        text-align: center;
-        transition:
-          background 0.25s ease-in,
-          color 0.25s ease-in;
-        width: fit-content;
-      }
-      section#main > form > input[type="submit"]:hover {
-        background-color: #fff;
-        color: #000;
+      .editor-controls button {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--text);
         cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+        padding: 9px 16px;
+        transition:
+          background 0.15s ease,
+          transform 0.05s ease;
       }
-      section#main > form > input[type="submit"]:active {
+      .editor-controls button:hover {
+        background: #201c19;
+      }
+      .editor-controls button:active {
         transform: translateY(1px);
       }
-
-      section#output {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        width: 100%;
+      .paper-wrap {
+        background: var(--paper);
+        border: 1px solid #c9beb2;
+        border-radius: 12px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+        color: var(--ink);
+        margin-top: 18px;
+        padding: 22px 30px;
       }
-
-      section#output > section {
-        border: 1px solid #ffffff27;
-        border-radius: 15px;
-        box-sizing: border-box;
-        padding: 14px;
-        width: 100%;
+      .mla-paper {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 12pt;
+        line-height: 2;
       }
-
-      section#output > section > h3 {
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 16px;
-        font-weight: 700;
-        margin: 0 0 10px 0;
-      }
-
-      section#output > section > h4 {
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 13px;
-        font-weight: 700;
-        margin: 12px 0 8px 0;
-      }
-
-      section#output > section > p {
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 13px;
-        line-height: 1.4;
-        margin: 0 0 6px 0;
-      }
-      section#output > section > p:last-child {
+      .mla-paper .header-line {
         margin: 0;
       }
-
-      section#output > section > ul {
+      .mla-paper .essay-title {
+        font-weight: normal;
+        margin: 24px 0;
+        text-align: center;
+      }
+      .mla-paper p.paragraph {
         margin: 0;
-        padding: 0 0 0 18px;
+        text-indent: 0.5in;
       }
-
-      section#output > section > ul > li {
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 13px;
-        line-height: 1.4;
-        margin: 0 0 6px 0;
+      .metric-grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      section#output > section > ul > li:last-child {
-        margin: 0;
+      .card {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 12px;
       }
-
-      section#output > section > ul > li > b {
+      .card small {
+        letter-spacing: 0.02em;
+        opacity: 0.75;
+      }
+      .card b {
+        display: block;
+        font-size: 1.35rem;
         font-weight: 700;
+        margin-top: 4px;
       }
-
-      section#output > section > ul > li > .badge {
-        border: 1px solid #ffffff27;
-        border-radius: 10px;
+      .metrics details {
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        margin-top: 10px;
+        padding: 10px 12px;
+      }
+      .metrics summary {
+        cursor: pointer;
+        font-weight: 650;
+      }
+      .metrics ul {
+        margin: 10px 0 0;
+        opacity: 0.85;
+        padding-left: 18px;
+      }
+      .legend {
+        display: grid;
+        font-size: 0.9rem;
+        gap: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 14px;
+      }
+      .swatch {
+        border: 1px solid rgba(0, 0, 0, 0.25);
+        border-radius: 3px;
         display: inline-block;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 11px;
-        margin-left: 8px;
-        padding: 2px 8px;
-        text-transform: uppercase;
-        transform: translateY(-1px);
+        height: 12px;
+        margin-right: 6px;
+        width: 12px;
+      }
+      mark {
+        border-radius: 3px;
+        padding: 0 2px;
+      }
+      mark.pronoun {
+        background: #c6e9ff;
+      }
+      mark.contraction {
+        background: #ffe4b0;
+      }
+      mark.weak {
+        background: #ffd0d0;
+      }
+      mark.transition {
+        background: #dff8cf;
+      }
+      mark.to-be {
+        background: #f3d6ff;
+      }
+      mark.adverb {
+        background: #e5e0ff;
+      }
+      mark.cliche {
+        background: #ffe1f0;
       }
 
-      @media (max-width: 640px) {
-        section#main {
-          padding: 18px 12px;
-          width: calc(100% - 24px);
-        }
-
-        section#output > section {
-          padding: 12px;
-        }
-
-        textarea#essay {
-          height: 180px;
-          padding: 12px;
+      @media (max-width: 1020px) {
+        main {
+          grid-template-columns: 1fr;
         }
       }
     </style>
   </head>
   <body>
+    <section id="navigation">
+      <button id="nav-control" type="button">Open</button>
+      <nav opened="false"><ul id="navigation-ul"></ul></nav>
+    </section>
+
     <main>
-      <section id="navigation">
-        <button type="button" id="nav-control">Open</button>
-        <div class="vertical-separator"></div>
-        <nav opened="false">
-          <ul id="navigation-ul"></ul>
-        </nav>
-      </section>
-
-      <section id="main">
-        <form>
-          <textarea name="essay" id="essay"></textarea>
-          <br />
-          <input type="submit" value="View Statistics" />
+      <section class="editor">
+        <h1>Your Essay</h1>
+        <form id="essay-form">
+          <textarea
+            id="essay"
+            placeholder="Paste essay text here..."
+          ></textarea>
+          <div class="editor-controls">
+            <button type="submit">Analyze Essay</button>
+          </div>
         </form>
-
-        <section id="output">
-          <section id="word-count"></section>
-          <section id="common-words"></section>
-          <section id="overused-first-words"></section>
-          <section id="contractions"></section>
-        </section>
+        <div class="paper-wrap">
+          <article class="mla-paper" id="mla-output"></article>
+        </div>
       </section>
+
+      <aside class="metrics">
+        <h2>Analysis Panel</h2>
+        <div class="metric-grid" id="core-metrics"></div>
+        <div id="metric-details"></div>
+        <div class="legend">
+          <div>
+            <span class="swatch" style="background: #c6e9ff"></span>Pronoun
+          </div>
+          <div>
+            <span class="swatch" style="background: #ffe4b0"></span>Contraction
+          </div>
+          <div>
+            <span class="swatch" style="background: #ffd0d0"></span>Weak/Common
+          </div>
+          <div>
+            <span class="swatch" style="background: #f3d6ff"></span>"To be" Verb
+          </div>
+          <div>
+            <span class="swatch" style="background: #dff8cf"></span>Transition
+          </div>
+          <div>
+            <span class="swatch" style="background: #e5e0ff"></span>Adverb
+          </div>
+          <div>
+            <span class="swatch" style="background: #ffe1f0"></span>Cliché
+          </div>
+        </div>
+      </aside>
     </main>
 
     <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const form = document.querySelector("form");
-
-        const COMMON_WORDS = ["i.e.", "e.g.", "good", "bad", "thing"];
-
-        const PERSON_PRONOUNS = [
+      const rV = l;
+      (function (rj, rv) {
+        const ra = l,
+          rt = rj();
+        while (!![]) {
+          try {
+            const rJ =
+              parseInt(ra(0x24b)) / 0x1 +
+              (parseInt(ra(0x1e8)) / 0x2) * (parseInt(ra(0x201)) / 0x3) +
+              -parseInt(ra(0x20f)) / 0x4 +
+              (parseInt(ra(0x244)) / 0x5) * (-parseInt(ra(0x1dd)) / 0x6) +
+              (parseInt(ra(0x1c5)) / 0x7) * (parseInt(ra(0x21a)) / 0x8) +
+              parseInt(ra(0x232)) / 0x9 +
+              -parseInt(ra(0x241)) / 0xa;
+            if (rJ === rv) break;
+            else rt["push"](rt["shift"]());
+          } catch (ry) {
+            rt["push"](rt["shift"]());
+          }
+        }
+      })(r, 0xecaee);
+      const U = [
+          { text: "Home", link: "/" },
+          { text: "Prom\x202026", link: rV(0x1c6) },
+          { text: rV(0x24a), link: rV(0x24e) },
+        ],
+        N = [
           "i",
           "me",
           "my",
           "mine",
-          "myself",
+          rV(0x1c1),
           "we",
           "us",
-          "our",
-          "ours",
-          "ourselves",
+          rV(0x260),
+          rV(0x1c9),
+          rV(0x205),
           "you",
-          "your",
+          rV(0x236),
           "yours",
           "yourself",
+          rV(0x228),
+        ],
+        w = [
+          rV(0x1ea),
+          rV(0x218),
+          "just",
+          rV(0x257),
+          rV(0x24f),
+          rV(0x1bc),
+          rV(0x24d),
+          "bad",
+          rV(0x22f),
+          rV(0x20e),
+          rV(0x267),
+          "kind\x20of",
+          rV(0x21b),
+          "maybe",
+          rV(0x253),
+          "basically",
+          rV(0x1e4),
+          rV(0x246),
+          rV(0x208),
+        ],
+        L = [
+          rV(0x209),
+          "therefore",
+          rV(0x1e5),
+          rV(0x1de),
+          rV(0x25c),
+          rV(0x20b),
+          rV(0x26b),
+          rV(0x1dc),
+          "for\x20instance",
+          rV(0x1f5),
+          rV(0x1c0),
+          rV(0x25a),
+          rV(0x229),
+          "thus",
+          rV(0x1ef),
+          rV(0x21f),
+          "second",
+          "finally",
+          rV(0x1f6),
+        ],
+        H = [
+          "am",
+          "is",
+          rV(0x214),
+          rV(0x258),
+          rV(0x264),
+          "be",
+          rV(0x1d9),
+          rV(0x230),
+        ],
+        Z = [
+          rV(0x1c7),
+          rV(0x200),
+          rV(0x211),
+          rV(0x1fa),
+          rV(0x1be),
+          rV(0x1bf),
+          rV(0x213),
+          rV(0x1e1),
+          "the\x20fact\x20of\x20the\x20matter",
+          rV(0x242),
+        ],
+        e = [
+          rV(0x26a),
+          rV(0x22a),
+          rV(0x1f3),
+          rV(0x238),
+          "if",
+          rV(0x21e),
+          rV(0x26d),
+          rV(0x1d7),
+          "after",
+          rV(0x1fe),
+          rV(0x222),
+          "even\x20though",
+          rV(0x1d8),
+          "until",
+        ],
+        F = (rj) =>
+          rj[rV(0x216)]("&", rV(0x1e6))
+            [rV(0x216)]("<", rV(0x233))
+            [rV(0x216)](">", rV(0x25e)),
+        O = (rj) =>
+          (rj || "")
+            [rV(0x216)](/\r/g, "")
+            [rV(0x216)](/[“”]/g, "\x22")
+            ["replaceAll"](/[‘’]/g, "\x27")
+            [rV(0x216)](/\t/g, "\x20")
+            ["replaceAll"](/[ ]{2,}/g, "\x20")
+            [rV(0x1e7)](),
+        r0 = (rj) => rj[rV(0x216)](/"[^"\n]*"/g, "\x20"),
+        r1 = (rj) => rj[rV(0x251)](/[A-Za-z]+(?:'[A-Za-z]+)?/g) || [],
+        r2 = (rj) =>
+          rj[rV(0x251)](/[^.!?]+[.!?]+|[^.!?]+$/g)
+            ?.[rV(0x23f)]((rv) => rv[rV(0x1e7)]())
+            ["filter"](Boolean) || [],
+        r3 = (rj) => r2(r0(rj));
+      function l(x, p) {
+        x = x - 0x1bc;
+        const D = r();
+        let d = D[x];
+        return d;
+      }
+      function r4(rj) {
+        const rE = rV,
+          rv = rj["split"](/\n\s*\n/)
+            [rE(0x23f)]((rt) => rt[rE(0x1e7)]())
+            [rE(0x249)](Boolean);
+        if (rv[rE(0x202)] > 0x1) return rv;
+        return rj[rE(0x240)](/\n/)
+          ["map"]((rt) => rt[rE(0x1e7)]())
+          [rE(0x249)](Boolean);
+      }
+      function r5(rj) {
+        const rg = rV,
+          rv = O(rj),
+          rt = rv[rg(0x240)]("\x0a")["map"]((rY) => rY[rg(0x1e7)]()),
+          rJ = rt["filter"](Boolean),
+          ry = rJ[rg(0x202)] >= 0x4;
+        if (!ry) return { x: [], title: rg(0x1c8), p: rv, D: r4(rv) };
+        const rQ = rJ[rg(0x227)](0x0, 0x4),
+          rA = rJ[rg(0x227)](0x4),
+          rW = rA[0x0] || rg(0x1c8),
+          rf = rA[rg(0x227)](0x1)[rg(0x261)]("\x0a");
+        return { x: rQ, title: rW, p: rf, D: r4(rf) };
+      }
+      function r6(rj, rv) {
+        const rR = rV,
+          rt = rj[rR(0x251)](rv);
+        return rt ? rt[rR(0x202)] : 0x0;
+      }
+      function r7(rj) {
+        const ru = rV,
+          rv = rj[ru(0x1c2)]()[ru(0x247)](/[^a-z]/g, "");
+        if (!rv) return 0x0;
+        if (rv[ru(0x202)] <= 0x3) return 0x1;
+        const rt = rv[ru(0x247)](/(?:[^laeiouy]es|ed|[^laeiouy]e)$/i, "")[
+          ru(0x251)
+        ](/[aeiouy]{1,2}/g);
+        return Math[ru(0x1c4)](0x1, rt ? rt[ru(0x202)] : 0x1);
+      }
+      function r8(rj) {
+        const rm = rV,
+          rv = rj[rm(0x1c2)]();
+        return {
+          d: /\b(?:[a-z]+n't|[a-z]+'(?:ll|re|ve|d|m|s))\b/i[rm(0x1f7)](rv),
+          j: /'s$|s'$/["test"](rv),
+        };
+      }
+      function r9(rj) {
+        return /\b(am|is|are|was|were|be|been|being)\b\s+\w+(ed|en)\b/i["test"](
+          rj,
+        );
+      }
+      function rr(rj) {
+        const rs = rV,
+          rv = rj[rs(0x1c2)](),
+          rt = (rv[rs(0x251)](/\b(and|but|or|so|yet|for)\b|;/g) || [])[
+            rs(0x202)
+          ],
+          rJ = e[rs(0x1cd)](
+            (rA, rW) => rA + (rv["includes"]("\x20" + rW + "\x20") ? 0x1 : 0x0),
+            0x0,
+          ),
+          ry = (rv[rs(0x251)](/,/g) || [])["length"],
+          rQ = Math[rs(0x1c4)](0x1, rt + rJ + Math[rs(0x1fc)](0x1, ry));
+        if (rJ > 0x0 && rt > 0x0) return { label: rs(0x206), v: rQ };
+        if (rJ > 0x0) return { label: rs(0x248), v: rQ };
+        if (rt > 0x0 || ry > 0x1) return { label: rs(0x25d), v: rQ };
+        return { label: "Simple", v: rQ };
+      }
+      function rl(rj) {
+        const rC = rV,
+          rv = O(rj)
+            [rC(0x240)]("\x0a")
+            [rC(0x23f)]((rt) => rt[rC(0x1e7)]())
+            [rC(0x249)](Boolean);
+        return {
+          t: rv[rC(0x202)] >= 0x4,
+          J: /\b(?:(?<day>0?[1-9]|[12]\d|3[01])\s+(?<month>January|February|March|April|May|June|July|August|September|October|November|December)\s+(?<year>\d{4})|(?<month2>January|February|March|April|May|June|July|August|September|October|November|December)\s+(?<day2>0?[1-9]|[12]\d|3[01])(?:,)?\s+(?<year2>\d{4}))\b/i[
+            rC(0x1f7)
+          ](rj),
+          y: r6(r0(rj), /\([^)]+\)/g),
+          Q: /works cited/i[rC(0x1f7)](rj),
+        };
+      }
+      function r() {
+        const rZ = [
+          "Parenthetical\x20citations:\x20",
+          "when",
+          "as\x20soon\x20as",
+          "being",
+          ":\x20\x22",
+          "</summary><ul>",
+          "for\x20example",
+          "18MGRdbE",
+          "furthermore",
+          "transition",
+          "set",
+          "needless\x20to\x20say",
+          "Clichés",
+          "Course\x20Name",
+          "literally",
+          "moreover",
+          "&amp;",
+          "trim",
+          "18SuzXkZ",
+          "...",
+          "very",
+          "pronoun",
+          "Gunning\x20Fog:\x20",
+          "Flesch\x20Reading\x20Ease:\x20",
+          "Open",
+          "ultimately",
+          "<details\x20open><summary>",
+          "textContent",
+          "#navigation-ul",
+          "while",
+          "preventDefault",
+          "in\x20contrast",
+          "next",
+          "test",
+          "Header\x20present:\x20",
+          "appendChild",
+          "better\x20late\x20than\x20never",
+          "#nav-control",
+          "min",
+          "DOMContentLoaded",
+          "before",
+          "</p>",
+          "think\x20outside\x20the\x20box",
+          "547359DEbSEV",
+          "length",
+          "toFixed",
+          "17\x20February\x202026",
+          "ourselves",
+          "Compound-Complex",
+          "Adverb\x20Density",
+          "totally",
+          "however",
+          "Pronouns",
+          "meanwhile",
+          "<li>",
+          "Words",
+          "great",
+          "898560lRXkNW",
+          "title",
+          "in\x20this\x20day\x20and\x20age",
+          "</li>",
+          "last\x20but\x20not\x20least",
+          "are",
+          "getElementById",
+          "replaceAll",
+          "weak",
+          "really",
+          "querySelector",
+          "33944KSZEFG",
+          "sort\x20of",
+          "to-be",
+          "Transition\x20Words",
+          "unless",
+          "first",
+          "mla-output",
+          "click",
+          "though",
+          "value",
+          "adverb",
+          "cliche",
+          "Paragraph\x20",
+          "slice",
           "yourselves",
+          "instead",
+          "although",
+          "essay-form",
+          "Flesch-Kincaid\x20Grade:\x20",
+          "\x5c\x5cs+",
+          "Weak\x20Words",
+          "nice",
+          "been",
+          "toggle",
+          "15297390fGRcmz",
+          "&lt;",
+          "opened",
+          "Dialogue\x20ratio:\x20",
+          "your",
+          "Sentences",
+          "since",
+          "\x20words:\x20",
+          "</h2>\x0a",
+          "Yes",
+          "\x22\x20×\x20",
+          "type",
+          "classList",
+          "map",
+          "split",
+          "32735270ajWKrR",
+          "easy\x20as\x20pie",
+          "<p\x20class=\x22paragraph\x22>",
+          "1507765CazuGG",
+          "contraction",
+          "somewhat",
+          "replace",
+          "Complex",
+          "filter",
+          "Essay\x20Tools",
+          "405424hwxsfw",
+          "MLA\x20Checks",
+          "good",
+          "/essay-tools.html",
+          "thing",
+          "createElement",
+          "match",
+          "link",
+          "perhaps",
+          "</mark>",
+          "Readability",
+          "Instructor\x20Name",
+          "things",
+          "was",
+          "open",
+          "additionally",
+          "Student\x20Name",
+          "consequently",
+          "Compound",
+          "&gt;",
+          "location",
+          "our",
+          "join",
+          "entries",
+          "<mark\x20class=\x22",
+          "were",
+          "Repeated\x20Starters",
+          "metric-details",
+          "a\x20lot",
+          "forEach",
+          "includes",
+          "because",
+          "nonetheless",
+          "sqrt",
+          "whereas",
+          "stuff",
+          "essay",
+          "every\x20cloud\x20has\x20a\x20silver\x20lining",
+          "read\x20between\x20the\x20lines",
+          "on\x20the\x20other\x20hand",
+          "myself",
+          "toLowerCase",
+          "count",
+          "max",
+          "2681QlTKhK",
+          "/prom.html",
+          "at\x20the\x20end\x20of\x20the\x20day",
+          "Essay\x20Draft",
+          "ours",
+          "text",
+          "addEventListener",
+          "href",
+          "reduce",
+          "\x0a<h2\x20class=\x22essay-title\x22>",
+          "innerHTML",
+          "getAttribute",
+          "</ul></details>",
+          "Date\x20detected:\x20",
+          "Sentence\x20Length\x20Outliers",
+          "Sentence\x20Types",
+          "Paragraphs",
         ];
-
-        const APOSTROPHES = "['’‘]";
-
-        function escapeHtml(s) {
-          return s
-            .replaceAll("&", "&amp;")
-            .replaceAll("<", "&lt;")
-            .replaceAll(">", "&gt;")
-            .replaceAll('"', "&quot;")
-            .replaceAll("'", "&#39;");
-        }
-
-        function normalizeEssay(raw) {
-          return String(raw ?? "")
-            .replaceAll("\r\n", "\n")
-            .replaceAll("\r", "\n")
-            .replaceAll(/\t/g, " ")
-            .trim();
-        }
-
-        function getParagraphs(text) {
-          return text
-            .split(/\n+/g)
-            .map((line) => line.replaceAll(/[ ]{2,}/g, " ").trim())
-            .filter(Boolean);
-        }
-
-        function getWords(text) {
+        r = function () {
+          return rZ;
+        };
+        return r();
+      }
+      function rx(rj) {
+        const rM = rV,
+          rv = r5(rj),
+          rt = r0(rv["p"]),
+          rJ = r4(rv["p"]),
+          ry = r4(rt),
+          rQ = r3(rv["p"]),
+          rA = r1(rt),
+          rW = rt[rM(0x1c2)](),
+          rf = rQ["map"]((rT) => {
+            const rz = rM,
+              rG = rr(rT),
+              rn = r1(rT)["length"],
+              ro = H[rz(0x1cd)](
+                (rq, rk) =>
+                  rq +
+                  r6(rT[rz(0x1c2)](), new RegExp("\x5cb" + rk + "\x5cb", "g")),
+                0x0,
+              );
+            return {
+              text: rT,
+              A: rn,
+              type: rG["label"],
+              W: rG["v"],
+              f: ro,
+              Y: r9(rT),
+              c: rn > 0x23 || (rG["v"] >= 0x3 && !/[;:.!?]/[rz(0x1f7)](rT)),
+              b:
+                /,\s*(and|but|or|nor|for|so|yet)?\s*[A-Za-z]+\s+[A-Za-z]+/[
+                  rz(0x1f7)
+                ](rT) && !/;/[rz(0x1f7)](rT),
+            };
+          }),
+          rY = rf[rM(0x23f)]((rT) => rT["A"]),
+          rc =
+            rY[rM(0x1cd)]((rT, rG) => rT + rG, 0x0) /
+            Math[rM(0x1c4)](0x1, rY[rM(0x202)]),
+          rb = Math[rM(0x26c)](
+            rY[rM(0x1cd)]((rT, rG) => rT + (rG - rc) ** 0x2, 0x0) /
+              Math[rM(0x1c4)](0x1, rY[rM(0x202)]),
+          );
+        return {
+          T: rv,
+          G: rA[rM(0x202)],
+          n: rQ["length"],
+          o: rJ[rM(0x202)],
+          q: rA[rM(0x249)]((rT) => N[rM(0x269)](rT[rM(0x1c2)]())),
+          k: (rt[rM(0x251)](/\b[A-Za-z]+(?:'[A-Za-z]+)+\b/g) || [])[rM(0x249)](
+            (rT) => r8(rT)["d"],
+          ),
+          a: (rt["match"](/\b[A-Za-z]+(?:'[A-Za-z]+)+\b/g) || [])[rM(0x249)](
+            (rT) => r8(rT)["j"],
+          ),
+          V: w[rM(0x23f)]((rT) => ({
+            E: rT,
+            count: r6(
+              rW,
+              new RegExp(
+                "\x5cb" + rT[rM(0x216)]("\x20", "\x5c\x5cs+") + "\x5cb",
+                "g",
+              ),
+            ),
+          }))[rM(0x249)]((rT) => rT[rM(0x1c3)] > 0x0),
+          g: L[rM(0x23f)]((rT) => ({
+            E: rT,
+            count: r6(
+              rW,
+              new RegExp(
+                "\x5cb" + rT[rM(0x216)]("\x20", rM(0x22d)) + "\x5cb",
+                "g",
+              ),
+            ),
+          }))[rM(0x249)]((rT) => rT[rM(0x1c3)] > 0x0),
+          R: rf,
+          u: ry["flatMap"]((rT, rG) => {
+            const ri = rM,
+              rn = r3(rT)
+                [ri(0x23f)]((rq) => r1(rq)[0x0]?.["toLowerCase"]())
+                [ri(0x249)](Boolean),
+              ro = new Map();
+            return (
+              rn[ri(0x268)]((rq) =>
+                ro[ri(0x1e0)](rq, (ro["get"](rq) || 0x0) + 0x1),
+              ),
+              [...ro[ri(0x262)]()]
+                [ri(0x249)](([, rq]) => rq > 0x1)
+                [ri(0x23f)](([rq, rk]) => ({ m: rG + 0x1, s: rq, count: rk }))
+            );
+          }),
+          C: rf[rM(0x249)](
+            (rT) =>
+              rT["A"] > rc + 1.5 * rb ||
+              rT["A"] < Math[rM(0x1c4)](0x1, rc - 1.5 * rb),
+          ),
+          M: Z[rM(0x23f)]((rT) => ({
+            z: rT,
+            count: r6(rW, new RegExp(rT[rM(0x216)]("\x20", "\x5cs+"), "g")),
+          }))[rM(0x249)]((rT) => rT[rM(0x1c3)] > 0x0),
+          i: rA[rM(0x249)]((rT) => /ly$/i["test"](rT)),
+          P: r1((rv["p"][rM(0x251)](/"[^"\n]*"/g) || [])[rM(0x261)]("\x20"))[
+            rM(0x202)
+          ],
+          B: rl(rj),
+          I: ry[rM(0x23f)]((rT, rG) => {
+            const rP = rM,
+              rn = r3(rT);
+            return { m: rG + 0x1, n: rn[rP(0x202)], A: r1(rT)[rP(0x202)] };
+          }),
+          X: (() => {
+            const rB = rM,
+              rT = rA[rB(0x1cd)]((ro, rq) => ro + r7(rq), 0x0),
+              rG = Math[rB(0x1c4)](0x1, rA[rB(0x202)]),
+              rn = Math[rB(0x1c4)](0x1, rQ["length"]);
+            return {
+              S: 206.835 - 1.015 * (rG / rn) - 84.6 * (rT / rG),
+              h: 0.39 * (rG / rn) + 11.8 * (rT / rG) - 15.59,
+              K:
+                0.4 *
+                (rG / rn +
+                  0x64 *
+                    (rA[rB(0x249)]((ro) => r7(ro) >= 0x3)[rB(0x202)] / rG)),
+            };
+          })(),
+        };
+      }
+      function rp(rj) {
+        const rI = rV,
+          rv = rj[rI(0x240)](/("[^"\n]*")/g);
+        return rv[rI(0x23f)]((rt) => {
+          const rS = rI;
+          if (/^"[^"\n]*"$/["test"](rt)) return F(rt);
+          let rJ = F(rt);
+          const ry = (rQ, rA) => {
+            const rX = l;
+            rJ = rJ[rX(0x247)](
+              rQ,
+              (rW) => rX(0x263) + rA + "\x22>" + rW + rX(0x254),
+            );
+          };
           return (
-            text.match(/\b[\p{L}\p{N}]+(?:[’'‘-][\p{L}\p{N}]+)*\b/gu) ?? []
+            ry(
+              /\b(I|me|my|mine|myself|we|us|our|ours|ourselves|you|your|yours|yourself|yourselves)\b/gi,
+              rS(0x1eb),
+            ),
+            ry(/\b\w+(?:n't|'ll|'re|'ve|'d|'m|'s)\b/gi, rS(0x245)),
+            ry(
+              /\b(very|really|just|things?|stuff|good|bad|nice|great|basically|literally|somewhat|totally|maybe|perhaps)\b/gi,
+              rS(0x217),
+            ),
+            ry(
+              /\b(however|therefore|moreover|furthermore|consequently|meanwhile|nonetheless|for example|for instance|in contrast|on the other hand|additionally|instead|thus|ultimately|first|second|finally|next)\b/gi,
+              rS(0x1df),
+            ),
+            ry(/\b(am|is|are|was|were|be|being|been)\b/gi, rS(0x21c)),
+            ry(/\b\w+ly\b/gi, rS(0x224)),
+            ry(
+              /\b(at the end of the day|think outside the box|in this day and age|better late than never|every cloud has a silver lining|read between the lines|last but not least|needless to say|the fact of the matter|easy as pie)\b/gi,
+              rS(0x225),
+            ),
+            rJ
           );
-        }
-
-        function stripQuotes(text) {
-          const quoteChars = new Set(['"', "“", "”"]);
-          let out = "";
-          let inQuote = false;
-          let quoteStart = null;
-
-          for (const ch of text) {
-            if (quoteChars.has(ch)) {
-              if (!inQuote) {
-                inQuote = true;
-                quoteStart = ch;
-              } else if (
-                ch === quoteStart ||
-                (quoteStart !== '"' && ch !== '"')
-              ) {
-                inQuote = false;
-                quoteStart = null;
-              }
-              out += " ";
-              continue;
-            }
-
-            out += inQuote ? " " : ch;
-          }
-
-          return out.replaceAll(/[ ]{2,}/g, " ").trim();
-        }
-
-        function splitIntoSentences(text) {
-          const cleaned = text.replaceAll(/[ ]{2,}/g, " ").trim();
-          if (!cleaned) return [];
-          return cleaned
-            .split(/(?<=[.!?])\s+/g)
-            .map((s) => s.trim())
-            .filter(Boolean);
-        }
-
-        function countWords(haystack, needle) {
-          const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          const pattern = new RegExp(`\\b${escaped}\\b`, "gi");
-          const matches = haystack.match(pattern);
-          return matches ? matches.length : 0;
-        }
-
-        function firstWord(sentence) {
-          const match = sentence.match(
-            /^\s*["“”'‘’(\[]*\s*([\p{L}\p{N}]+)\b/iu,
-          );
-          return match ? match[1].toLowerCase() : null;
-        }
-
-        function analyzeWords(paragraphs, paragraphsNoQuotes) {
-          const flagged = [];
-
-          paragraphsNoQuotes.forEach((p, idx) => {
-            const sentences = splitIntoSentences(p);
-            const counts = new Map();
-
-            for (const s of sentences) {
-              const fw = firstWord(s);
-              if (!fw) continue;
-              counts.set(fw, (counts.get(fw) ?? 0) + 1);
-            }
-
-            for (const [word, count] of counts.entries()) {
-              if (count > 1) {
-                flagged.push({ paragraphNumber: idx + 1, word, count });
-              }
-            }
-          });
-
-          flagged.sort((a, b) => {
-            if (a.paragraphNumber !== b.paragraphNumber)
-              return a.paragraphNumber - b.paragraphNumber;
-            if (b.count !== a.count) return b.count - a.count;
-            return a.word.localeCompare(b.word);
-          });
-
-          return flagged;
-        }
-
-        function findApostropheTokens(text) {
-          const tokenRegex = new RegExp(
-            String.raw`\b[\p{L}\p{N}]+(?:${APOSTROPHES}[\p{L}\p{N}]+)+\b`,
-            "giu",
-          );
-          return text.match(tokenRegex) ?? [];
-        }
-
-        function classifyApostropheToken(tok) {
-          const lower = tok.toLowerCase();
-
-          const contractionEnding = new RegExp(
-            String.raw`(?:n${APOSTROPHES}t|${APOSTROPHES}re|${APOSTROPHES}ve|${APOSTROPHES}ll|${APOSTROPHES}d|${APOSTROPHES}m)\b`,
-            "i",
-          );
-
-          const looksLikeContraction = contractionEnding.test(lower);
-
-          const genitiveS = new RegExp(String.raw`${APOSTROPHES}s\b`, "i");
-          const pluralPossessive = new RegExp(
-            String.raw`s${APOSTROPHES}\b`,
-            "i",
-          );
-          const looksLikeGenitive =
-            genitiveS.test(lower) || pluralPossessive.test(lower);
-
-          const ambiguousGenitive = looksLikeGenitive && looksLikeContraction;
-          const possibleGenitive = looksLikeGenitive && !looksLikeContraction;
-
-          return { looksLikeContraction, possibleGenitive, ambiguousGenitive };
-        }
-
-        function pronouns(words) {
-          const allowed = new Set(PERSON_PRONOUNS);
-          const found = new Map();
-
-          function add(p) {
-            found.set(p, (found.get(p) ?? 0) + 1);
-          }
-
-          const contractionPronounRegex = new RegExp(
-            String.raw`^(i|we|you)${APOSTROPHES}`,
-            "i",
-          );
-
-          for (const w of words) {
-            const lower = w.toLowerCase();
-
-            if (allowed.has(lower)) add(lower);
-
-            const m = lower.match(contractionPronounRegex);
-            if (m && allowed.has(m[1])) add(m[1]);
-          }
-
-          return [...found.entries()].sort((a, b) => {
-            if (b[1] !== a[1]) return b[1] - a[1];
-            return a[0].localeCompare(b[0]);
-          });
-        }
-
-        function renderList(items) {
-          if (!items.length) return "<p>None found.</p>";
-          return `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
-        }
-
-        function canonTok(tok) {
-          return tok
-            .normalize("NFC")
-            .replaceAll(/[\u200B-\u200D\uFEFF]/g, "")
-            .replaceAll(/\u00AD/g, "")
-            .replaceAll(/\u00A0/g, " ")
-            .replaceAll(/[‘’]/g, "'")
-            .replaceAll(/[ ]{2,}/g, " ")
-            .trim()
-            .toLowerCase();
-        }
-
-        form.addEventListener("submit", (ev) => {
-          ev.preventDefault();
-
-          const raw = document.getElementById("essay")?.value ?? "";
-          const essay = normalizeEssay(raw);
-
-          const paragraphs = getParagraphs(essay);
-          const paragraphCount = paragraphs.length;
-
-          const essayNoQuotes = stripQuotes(essay);
-          const paragraphsNoQuotes = getParagraphs(essayNoQuotes);
-
-          const allWords = getWords(essay);
-          const wordCount = allWords.length;
-
-          const sentencesNoQuotes = paragraphsNoQuotes.reduce(
-            (sum, p) => sum + splitIntoSentences(p).length,
-            0,
-          );
-
-          const commonWordCounts = COMMON_WORDS.map((w) => ({
-            word: w,
-            count: countWords(essay, w),
-          })).filter((x) => x.count > 0);
-
-          const apostropheTokens = findApostropheTokens(essayNoQuotes);
-          const apostropheMap = new Map();
-
-          for (const tok of apostropheTokens) {
-            const key = canonTok(tok);
-
-            if (!apostropheMap.has(key)) {
-              apostropheMap.set(key, {
-                token: tok.normalize("NFC"),
-                count: 0,
-                info: classifyApostropheToken(tok),
-              });
-            }
-
-            apostropheMap.get(key).count++;
-          }
-
-          const apostropheItems = [...apostropheMap.values()]
-            .sort((a, b) => b.count - a.count || a.token.localeCompare(b.token))
-            .map(({ token, count, info }) => {
-              const badges = [];
-              if (info.looksLikeContraction) {
-                badges.push(
-                  `<span class="badge badge-contr">Contraction</span>`,
-                );
-              }
-              if (info.possibleGenitive) {
-                badges.push(
-                  `<span class="badge badge-gen">Possible genitive</span>`,
-                );
-              }
-              if (info.ambiguousGenitive) {
-                badges.push(
-                  `<span class="badge badge-amb">Contraction/genitive ambiguous</span>`,
-                );
-              }
-
-              const badgeHtml = badges.length ? ` ${badges.join(" ")}` : "";
-              return `<b>${escapeHtml(token)}</b> — ${count}${badgeHtml}`;
-            });
-
-          const overusedFirstWords = analyzeWords(
-            paragraphs,
-            paragraphsNoQuotes,
-          );
-
-          const wordsNoQuotes = getWords(essayNoQuotes);
-          const pronounCounts = pronouns(wordsNoQuotes);
-
-          const wordCountEl = document.getElementById("word-count");
-          const commonWordsEl = document.getElementById("common-words");
-          const overusedFirstWordsEl = document.getElementById(
-            "overused-first-words",
-          );
-          const contractionsEl = document.getElementById("contractions");
-
-          if (wordCountEl) {
-            wordCountEl.innerHTML = `
-          <h3>Counts</h3>
-          <p><b>Words:</b> ${wordCount.toLocaleString()}</p>
-          <p><b>Sentences:</b> ${sentencesNoQuotes.toLocaleString()}</p>
-          <p><b>Paragraphs:</b> ${paragraphCount.toLocaleString()}</p>
-        `;
-          }
-
-          if (commonWordsEl) {
-            const lines =
-              commonWordCounts.length === 0
-                ? ["None found."]
-                : commonWordCounts.map(
-                    (x) => `<b>${escapeHtml(x.word)}</b>: ${x.count}`,
-                  );
-
-            commonWordsEl.innerHTML = `
-          <h3>Common&sol;Weak Words</h3>
-          ${renderList(lines)}
-        `;
-          }
-
-          if (overusedFirstWordsEl) {
-            const lines =
-              overusedFirstWords.length === 0
-                ? ["None found."]
-                : overusedFirstWords.map(
-                    (x) =>
-                      `Paragraph ${x.paragraphNumber}: <b>${escapeHtml(
-                        x.word,
-                      )}</b> used as a sentence starter <b>${x.count}</b> times`,
-                  );
-
-            overusedFirstWordsEl.innerHTML = `
-          <h3>Repeated Sentence Starters</h3>
-          ${renderList(lines)}
-        `;
-          }
-
-          if (contractionsEl) {
-            const pronounLines =
-              pronounCounts.length === 0
-                ? ["None found."]
-                : pronounCounts.map(
-                    ([p, n]) => `<b>${escapeHtml(p)}</b>: ${n}`,
-                  );
-
-            contractionsEl.innerHTML = `
-          <h3>Apostrophe &amp; Pronoun Statistics</h3>
-
-          <h4>Apostrophes</h4>
-          ${renderList(apostropheItems)}
-
-          <h4>First&sol;Second&hyphen;Person Pronouns</h4>
-          ${renderList(pronounLines)}
-        `;
-          }
+        })[rI(0x261)]("");
+      }
+      function rD(rj) {
+        const rh = rV,
+          rv = rj["T"]["x"][rh(0x202)]
+            ? rj["T"]["x"]
+            : [rh(0x25b), rh(0x256), rh(0x1e3), rh(0x204)],
+          rt = rj["T"][rh(0x210)] || "Essay\x20Draft",
+          rJ = rj["T"]["D"][rh(0x202)]
+            ? rj["T"]["D"]
+                ["map"]((ry) => rh(0x243) + rp(ry) + rh(0x1ff))
+                ["join"]("\x0a")
+            : "<p\x20class=\x22paragraph\x22>(No\x20text\x20provided)</p>";
+        return (
+          rv["map"](
+            (ry) => "<p\x20class=\x22header-line\x22>" + F(ry) + rh(0x1ff),
+          )["join"]("\x0a") +
+          rh(0x1ce) +
+          F(rt) +
+          rh(0x23a) +
+          rJ
+        );
+      }
+      function rd(rj) {
+        const rK = rV,
+          rv = document[rK(0x215)]("core-metrics"),
+          rt = document[rK(0x215)](rK(0x266));
+        rv["innerHTML"] = [
+          [rK(0x20d), rj["G"]],
+          [rK(0x237), rj["n"]],
+          [rK(0x1d5), rj["o"]],
+          [rK(0x20a), rj["q"]["length"]],
+          ["Contractions", rj["k"][rK(0x202)]],
+          [rK(0x22e), rj["V"][rK(0x1cd)]((rQ, rA) => rQ + rA[rK(0x1c3)], 0x0)],
+          ["To-Be\x20Verbs", rj["R"]["reduce"]((rQ, rA) => rQ + rA["f"], 0x0)],
+          [
+            rK(0x207),
+            ((rj["i"][rK(0x202)] / Math["max"](0x1, rj["G"])) * 0x64)[
+              rK(0x203)
+            ](0x1) + "%",
+          ],
+        ]
+          [rK(0x23f)](
+            ([rQ, rA]) =>
+              "<div\x20class=\x22card\x22><small>" +
+              rQ +
+              "</small><b>" +
+              rA +
+              "</b></div>",
+          )
+          ["join"]("");
+        const rJ = rj["R"][rK(0x1cd)]((rQ, rA) => {
+            const rU = rK;
+            return ((rQ[rA["type"]] = (rQ[rA[rU(0x23d)]] || 0x0) + 0x1), rQ);
+          }, {}),
+          ry = [
+            [
+              rK(0x1d4),
+              Object["entries"](rJ)[rK(0x23f)](([rQ, rA]) => rQ + ":\x20" + rA),
+            ],
+            [
+              rK(0x24c),
+              [
+                rK(0x1f8) + (rj["B"]["t"] ? "Yes" : "No"),
+                rK(0x1d2) + (rj["B"]["J"] ? rK(0x23b) : "No"),
+                rK(0x1d6) + rj["B"]["y"],
+                "Works\x20Cited\x20section:\x20" +
+                  (rj["B"]["Q"] ? rK(0x23b) : "No"),
+              ],
+            ],
+            [
+              "Run-on\x20/\x20Comma\x20Splice\x20Flags",
+              rj["R"]
+                ["filter"]((rQ) => rQ["c"] || rQ["b"])
+                [
+                  "map"
+                ]((rQ) => rQ[rK(0x1ca)][rK(0x227)](0x0, 0x5a) + rK(0x1e9)),
+            ],
+            [
+              rK(0x265),
+              rj["u"]["map"](
+                (rQ) =>
+                  rK(0x226) +
+                  rQ["m"] +
+                  rK(0x1da) +
+                  rQ["s"] +
+                  rK(0x23c) +
+                  rQ["count"],
+              ),
+            ],
+            [
+              rK(0x21d),
+              rj["g"]["map"]((rQ) => rQ["E"] + ":\x20" + rQ[rK(0x1c3)]),
+            ],
+            [
+              rK(0x1e2),
+              rj["M"]["map"]((rQ) => rQ["z"] + ":\x20" + rQ[rK(0x1c3)]),
+            ],
+            [
+              rK(0x1d3),
+              rj["C"][rK(0x23f)](
+                (rQ) =>
+                  rQ["A"] +
+                  rK(0x239) +
+                  rQ[rK(0x1ca)][rK(0x227)](0x0, 0x50) +
+                  rK(0x1e9),
+              ),
+            ],
+            [
+              "Paragraph\x20Structure",
+              rj["I"][rK(0x23f)](
+                (rQ) =>
+                  "P" +
+                  rQ["m"] +
+                  ":\x20" +
+                  rQ["n"] +
+                  "\x20sentences,\x20" +
+                  rQ["A"] +
+                  "\x20words",
+              ),
+            ],
+            [
+              rK(0x255),
+              [
+                rK(0x1ed) + rj["X"]["S"][rK(0x203)](0x1),
+                rK(0x22c) + rj["X"]["h"][rK(0x203)](0x1),
+                rK(0x1ec) + rj["X"]["K"][rK(0x203)](0x1),
+                rK(0x235) +
+                  ((rj["P"] / Math[rK(0x1c4)](0x1, rj["G"])) * 0x64)[rK(0x203)](
+                    0x1,
+                  ) +
+                  "%",
+              ],
+            ],
+          ];
+        rt["innerHTML"] = ry["map"](
+          ([rQ, rA]) =>
+            rK(0x1f0) +
+            rQ +
+            rK(0x1db) +
+            (rA && rA[rK(0x202)] ? rA : ["None\x20flagged."])
+              [rK(0x23f)]((rW) => rK(0x20c) + F(rW) + rK(0x212))
+              ["join"]("") +
+            rK(0x1d1),
+        )[rK(0x261)]("");
+      }
+      document[rV(0x1cb)](rV(0x1fd), () => {
+        const rN = rV,
+          rj = document[rN(0x219)](rN(0x1f2));
+        U[rN(0x268)]((rA) => {
+          const rw = rN,
+            rW = document[rw(0x250)]("li");
+          ((rW[rw(0x1f1)] = rA[rw(0x1ca)]),
+            (rW["onclick"] = () =>
+              (window[rw(0x25f)][rw(0x1cc)] = rA[rw(0x252)])),
+            rj[rw(0x1f9)](rW));
+        });
+        const rv = document[rN(0x219)](rN(0x1fb)),
+          rt = document["querySelector"]("nav");
+        rv[rN(0x1cb)](rN(0x221), () => {
+          const rL = rN,
+            rA = rt[rL(0x1d0)]("opened") === "true";
+          (rt["setAttribute"](rL(0x234), String(!rA)),
+            rt[rL(0x23e)][rL(0x231)](rL(0x259), !rA),
+            (rv[rL(0x1f1)] = rA ? rL(0x1ee) : "Close"));
+        });
+        const rJ = document[rN(0x215)](rN(0x22b)),
+          ry = document["getElementById"](rN(0x1bd)),
+          rQ = document[rN(0x215)](rN(0x220));
+        rJ[rN(0x1cb)]("submit", (rA) => {
+          const rH = rN;
+          rA[rH(0x1f4)]();
+          const rW = rx(ry[rH(0x223)]);
+          ((rQ[rH(0x1cf)] = rD(rW)), rd(rW));
         });
       });
     </script>
